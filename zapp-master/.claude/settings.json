@@ -1,0 +1,36 @@
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash|Read|Edit|Write|MultiEdit|NotebookEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"$CLAUDE_PROJECT_DIR/.claude/hooks/devops-guard.py\""
+          }
+        ]
+      }
+    ]
+  },
+  "permissions": {
+    "additionalDirectories": [
+      "/Users/gumonet/Projects/zapapp",
+      "/Users/gumonet/Documents/ObsidianVaults/Work/Zapp"
+    ],
+    "allow": [
+      "Bash(aws sts get-caller-identity:*)",
+      "Bash(aws sso login:*)",
+      "Read(/Users/gumonet/Projects/zapapp/**)",
+      "Read(/Users/gumonet/Documents/ObsidianVaults/Work/Zapp/**)",
+      "Edit(/Users/gumonet/Documents/ObsidianVaults/Work/Zapp/brain/**)",
+      "Write(/Users/gumonet/Documents/ObsidianVaults/Work/Zapp/brain/**)"
+    ],
+    "deny": [
+      "Read(/Users/gumonet/Projects/zapapp/keys/**)",
+      "Read(/Users/gumonet/Projects/zapapp/**/.env)",
+      "Read(/Users/gumonet/Projects/zapapp/**/.env.*)",
+      "Bash(aws secretsmanager get-secret-value:*)",
+      "Bash(kubectl get secret:*)"
+    ]
+  }
+}

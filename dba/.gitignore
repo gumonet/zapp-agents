@@ -1,0 +1,6 @@
+config/servers.json
+logs/
+certs/*.pem
+.DS_Store
+secrets/
+reports/

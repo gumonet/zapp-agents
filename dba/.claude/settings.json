@@ -1,0 +1,23 @@
+{
+  "permissions": {
+    "ask": [
+      "Bash(./scripts/run-sql.sh:*)",
+      "Bash(scripts/run-sql.sh:*)",
+      "Bash(psql:*)",
+      "Bash(pg_dump:*)",
+      "Bash(pg_restore:*)",
+      "Bash(aws rds:*)",
+      "Bash(./scripts/create-user.sh:*)",
+      "Bash(scripts/create-user.sh:*)"
+    ],
+    "deny": [
+      "Read(./config/servers.json)",
+      "Edit(./config/servers.json)",
+      "Write(./config/servers.json)",
+      "Bash(cat config/servers.json)",
+      "Bash(cat ./config/servers.json)",
+      "Read(./secrets/**)",
+      "Bash(cat secrets/*)"
+    ]
+  }
+}

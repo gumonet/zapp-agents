@@ -1,0 +1,28 @@
+{
+  "servers": {
+    "prod-main": {
+      "description": "RDS principal de producción",
+      "environment": "production",
+      "host": "mi-instancia.xxxxxxxxxxxx.us-east-1.rds.amazonaws.com",
+      "port": 5432,
+      "region": "us-east-1",
+      "default_database": "postgres",
+      "auth": "password",
+      "admin_user": "postgres",
+      "admin_password": "CAMBIAR",
+      "sslmode": "verify-full"
+    },
+    "staging": {
+      "description": "RDS de staging usando autenticación IAM (sin contraseña)",
+      "environment": "staging",
+      "host": "staging.xxxxxxxxxxxx.us-east-1.rds.amazonaws.com",
+      "port": 5432,
+      "region": "us-east-1",
+      "default_database": "postgres",
+      "auth": "iam",
+      "admin_user": "dba_iam",
+      "aws_profile": "default",
+      "sslmode": "verify-full"
+    }
+  }
+}
